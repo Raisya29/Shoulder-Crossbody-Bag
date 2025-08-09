@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shoulder Crossbody Bag - Bestbrand Shop</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-green': '#1b4332',
+                        'forest-green': '#2d5a3d',
+                        'gold': '#d4af37',
+                        'cream': '#f5f5dc',
+                        'accent-white': '#ffffff'
+                    },
+                    fontFamily: {
+                        heading: ['Cormorant Garamond', 'serif'],
+                        body: ['Open Sans', 'sans-serif']
+                    },
+                    animation: {
+                        'slide-in': 'slideIn 0.5s ease-out forwards',
+                        'fade-in': 'fadeIn 0.5s ease-in forwards'
+                    },
+                    keyframes: {
+                        slideIn: {
+                            '0%': { transform: 'translateX(100%)' },
+                            '100%': { transform: 'translateX(0)' }
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Open Sans', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .hero-section {
+            background: linear-gradient(rgba(27, 67, 50, 0.85), rgba(27, 67, 50, 0.9)), url('https://cdn.fastcdnshop.com/image/ba7b2d2c96de63585c0478f2cb220bc62a10295e.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .feature-icon {
+            background: linear-gradient(135deg, #2d5a3d, #1b4332);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            color: #d4af37;
+            font-size: 28px;
+        }
+        
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(45, 90, 61, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .testimonial-card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(27, 67, 50, 0.15);
+        }
+        
+        .star-rating {
+            color: #ffd700;
+        }
+        
+        .form-container {
+            background: linear-gradient(135deg, rgba(27, 67, 50, 0.9), rgba(45, 90, 61, 0.85));
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+            color: #1b4332;
+            font-weight: bold;
+        }
+        
+        .sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(212, 175, 55, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+        }
+        
+        .social-proof-popup {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            animation: slide-in 0.5s ease-out;
+        }
+        
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .lightbox.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            position: relative;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+        
+        .lightbox-img {
+            max-width: 100%;
+            max-height: 80vh;
+            border-radius: 5px;
+        }
+        
+        .carousel-item {
+            display: none;
+        }
+        
+        .carousel-item.active {
+            display: flex;
+        }
+        
+        .gallery-item {
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .stock-indicator {
+            position: relative;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .stock-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #d4af37, #ff4500);
+            width: 25%;
+            border-radius: 5px;
+        }
+        
+        .trust-badge {
+            background: rgba(245, 245, 220, 0.8);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .scroll-top {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            z-index: 99;
+            background: #d4af37;
+            color: #1b4332;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.3s ease;
+        }
+        
+        .scroll-top.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                background-attachment: scroll;
+            }
+            
+            .sticky-cta {
+                width: 90%;
+                padding: 12px;
+                font-size: 16px;
+            }
+            
+            .testimonial-slide {
+                flex: 0 0 100%;
+            }
+        }
+    </style>
+</head>
+<body class="font-body">
+    <!-- Header -->
+    <header class="bg-dark-green text-accent-white py-4 px-6 sticky top-0 z-50 shadow-md">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center">
+                <h1 class="text-xl md:text-2xl font-bold font-heading">Bestbrand Shop</h1>
+                <span class="ml-2 px-2 py-1 bg-gold text-dark-green text-xs rounded">Official Store</span>
+            </div>
+            <nav class="hidden md:flex space-x-6">
+                <a href="#features" class="hover:text-gold transition">Fitur</a>
+                <a href="#gallery" class="hover:text-gold transition">Galeri</a>
+                <a href="#testimonials" class="hover:text-gold transition">Testimoni</a>
+                <a href="#pricing" class="hover:text-gold transition">Harga</a>
+                <a href="#order" class="hover:text-gold transition">Pesan</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="bg-forest-green text-white hidden md:hidden py-4">
+        <div class="container mx-auto flex flex-col space-y-3">
+            <a href="#features" class="hover:text-gold transition py-2 border-b border-dark-green">Fitur</a>
+            <a href="#gallery" class="hover:text-gold transition py-2 border-b border-dark-green">Galeri</a>
+            <a href="#testimonials" class="hover:text-gold transition py-2 border-b border-dark-green">Testimoni</a>
+            <a href="#pricing" class="hover:text-gold transition py-2 border-b border-dark-green">Harga</a>
+            <a href="#order" class="hover:text-gold transition py-2">Pesan</a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="max-w-2xl">
+                <span class="bg-gold text-dark-green px-4 py-1 rounded-full text-sm font-bold">PREMIUM COLLECTION</span>
+                <h1 class="text-4xl md:text-6xl font-bold font-heading mt-6 leading-tight">Shoulder Crossbody Bag</h1>
+                <p class="text-xl md:text-2xl mt-4 text-cream">Tas Multifungsi Stylish untuk Gaya Harian Anda</p>
+                <p class="mt-6 text-lg max-w-lg">Tas dengan desain stylish dan ringan, nyaman dipakai di bahu atau silang di tubuh. Dilengkapi banyak kompartemen untuk menyimpan barang penting.</p>
+                
+                <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+                    <div>
+                        <p class="text-3xl font-bold">Rp 185.000</p>
+                        <p class="line-through text-cream">Rp 237.000</p>
+                    </div>
+                    <div class="bg-white text-dark-green px-4 py-1 rounded-full">
+                        <span class="font-bold">Diskon 22%</span>
+                    </div>
+                </div>
+                
+                <div class="mt-8">
+                    <div class="flex items-center mb-2">
+                        <span class="font-bold mr-2">Stok Tersisa:</span>
+                        <span class="text-red-300 font-bold">13 pcs</span>
+                    </div>
+                    <div class="stock-indicator w-full sm:w-64">
+                        <div class="stock-progress"></div>
+                    </div>
+                </div>
+                
+                <button class="mt-10 bg-gold text-dark-green font-bold py-3 px-8 rounded-full hover:bg-yellow-600 transition transform hover:scale-105 duration-300">
+                    PESAN SEKARANG <i class="ml-2 fas fa-arrow-right"></i>
+                </button>
+                
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <div class="trust-badge px-3 py-2 rounded-full flex items-center">
+                        <i class="fas fa-shield-alt text-gold mr-2"></i>
+                        <span>Garansi 1 Minngu</span>
+                    </div>
+                    <div class="trust-badge px-3 py-2 rounded-full flex items-center">
+                        <i class="fas fa-truck text-gold mr-2"></i>
+                        <span>Pengiriman Cepat</span>
+                    </div>
+                    <div class="trust-badge px-3 py-2 rounded-full flex items-center">
+                        <i class="fas fa-undo text-gold mr-2"></i>
+                        <span>14 Hari Retur</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- USP Banner -->
+    <div class="bg-forest-green text-white py-3">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-bold"><i class="fas fa-fire text-gold mr-2"></i> HANYA 13 PCS LAGI! - PROMO TERBATAS HARI INI <i class="fas fa-fire text-gold ml-2"></i></p>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <section id="features" class="py-16 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-dark-green">Keunggulan Tas Kami</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-700">Desain premium dengan fungsi maksimal untuk kenyamanan dan gaya Anda</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="text-center product-card p-8 rounded-xl bg-white">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-tshirt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mt-4 text-dark-green">Desain Stylish & Elegan</h3>
+                    <p class="mt-3 text-gray-600">Tampil percaya diri dengan tas yang memiliki desain modern dan elegan, cocok untuk berbagai kesempatan.</p>
+                </div>
+                
+                <div class="text-center product-card p-8 rounded-xl bg-white">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-weight-hanging"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mt-4 text-dark-green">Ringan & Nyaman</h3>
+                    <p class="mt-3 text-gray-600">Dibuat dari bahan berkualitas tinggi yang ringan namun kuat, memberikan kenyamanan sepanjang hari.</p>
+                </div>
+                
+                <div class="text-center product-card p-8 rounded-xl bg-white">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mt-4 text-dark-green">Multifungsi</h3>
+                    <p class="mt-3 text-gray-600">Dapat digunakan sebagai shoulder bag atau crossbody bag sesuai kebutuhan dan gaya Anda.</p>
+                </div>
+                
+                <div class="text-center product-card p-8 rounded-xl bg-white">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mt-4 text-dark-green">Banyak Kompartemen</h3>
+                    <p class="mt-3 text-gray-600">Dilengkapi dengan berbagai kantong untuk menyimpan barang penting seperti dompet, ponsel, dan make-up.</p>
+                </div>
+                
+                <div class="text-center product-card p-8 rounded-xl bg-white">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mt-4 text-dark-green">Bahan Berkualitas</h3>
+                    <p class="mt-3 text-gray-600">Terbuat dari bahan sintetis premium yang tahan lama, anti-air, dan mudah dibersihkan.</p>
+                </div>
+                
+                <div class="text-center product-card p-8 rounded-xl bg-white">
+                    <div class="feature-icon mx-auto">
+                        <i class="fas fa-suitcase"></i>
+                    </div>
+                    <h3 class="text-xl font-bold font-heading mt-4 text-dark-green">Travel Friendly</h3>
+                    <p class="mt-3 text-gray-600">Ukuran ideal yang mampu membawa semua kebutuhan harian Anda, cocok untuk bekerja atau traveling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-dark-green">Galeri Produk</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-700">Lihat detail dan keindahan Shoulder Crossbody Bag dari berbagai sudut</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div>
+                    <div class="video-container">
+                        <iframe src="https://video.aliexpress-media.com/play/u/ae_sg_item/2215191057579/p/1/e/6/t/10301/1100100620514.mp4?from=chrome" allowfullscreen></iframe>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://cdn.fastcdnshop.com/image/a4458c59c443f9de2bbf7d75c2a05521e9973d6a-600.jpeg" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                    <img src="https://cdn.fastcdnshop.com/image/cefa1cd4290d982e2e413693ef82c4e1e0497968-600.jpeg" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                    <img src="https://cdn.fastcdnshop.com/image/af121505d6782485b6da2a14a152040ca865d456-600.jpeg" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                    <img src="https://cdn.fastcdnshop.com/image/9f79ab2596d03c34c83b42f34c023eb6f3fa48aa.jpeg" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                </div>
+            </div>
+            
+            <div class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+                <img src="https://cdn.fastcdnshop.com/image/a2fc790362e220acc0b11d19cd700e6790072307.gif" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                <img src="https://cdn.fastcdnshop.com/image/ccd25d33ae2e89f09852e251998092a8fb60d7ee.gif" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                <img src="https://cdn.fastcdnshop.com/image/0fa3f32cf3914a59c8c0337424384ccc323e67bf.gif" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+                <img src="https://cdn.fastcdnshop.com/image/1dc823c8c19ce8565ea35b95d692f9e47a35be01.gif" alt="Shoulder Crossbody Bag" class="gallery-item w-full h-auto rounded-lg shadow-md cursor-pointer">
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 bg-cream">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-dark-green">Apa Kata Pelanggan Kami?</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-700">Ribuan wanita sudah membuktikan kualitas Shoulder Crossbody Bag</p>
+            </div>
+            
+            <div class="testimonial-carousel relative">
+                <div class="carousel-container overflow-hidden">
+                    <div class="carousel-track flex transition-transform duration-500 ease-in-out">
+                        <!-- Testimonial 1 -->
+                        <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 px-4">
+                            <div class="testimonial-card rounded-xl p-6 h-full">
+                                <div class="flex items-center">
+                                    <img src="https://i.pinimg.com/736x/2c/7b/2b/2c7b2be6c4bc72485b9cff0f8d81f251.jpg" alt="nuryaniyani" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3">
+                                        <h4 class="font-bold">nuryaniyani</h4>
+                                        <div class="star-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-gray-700">"Barang nya dah nyampe bagus bahan nya <span class="font-bold text-dark-green">lembut</span> banget. Cocok buat dipakai kerja atau jalan-jalan. Desainnya juga elegan dan banyak kantongnya."</p>
+                                <div class="mt-4">
+                                    <img src="https://down-id.img.susercontent.com/file/id-11134103-7r98p-lrljhlv1b65599.webp" alt="Review" class="testimonial-image w-20 h-20 object-cover rounded cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 2 -->
+                        <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 px-4">
+                            <div class="testimonial-card rounded-xl p-6 h-full">
+                                <div class="flex items-center">
+                                    <img src="https://i.pinimg.com/736x/d6/75/3f/d6753fd4e448e98d4a89376e2f7489e4.jpg" alt="fitridaristi" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3">
+                                        <h4 class="font-bold">fitridaristi</h4>
+                                        <div class="star-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-gray-700">"Bagus barangnya, q suka banget, pengiriman sesuai estimasi. Kurirnya sopan n baik. Semuanya bagus. <span class="font-bold text-dark-green">Nyaman dipakai</span> seharian tanpa pegal."</p>
+                                <div class="mt-4">
+                                    <img src="https://down-id.img.susercontent.com/file/id-11134103-7rbk9-m8o7wrcgnbhp02.webp" alt="Review" class="testimonial-image w-20 h-20 object-cover rounded cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Testimonial 3 -->
+                        <div class="testimonial-slide w-full md:w-1/2 lg:w-1/3 px-4">
+                            <div class="testimonial-card rounded-xl p-6 h-full">
+                                <div class="flex items-center">
+                                    <img src="https://i.pinimg.com/736x/d4/b1/bd/d4b1bd93a92431429a7e3be66f843a18.jpg" alt="irmadesyervita" class="w-10 h-10 rounded-full object-cover">
+                                    <div class="ml-3">
+                                        <h4 class="font-bold">irmadesyervita</h4>
+                                        <div class="star-rating">
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                            <i class="fas fa-star"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="mt-4 text-gray-700">"sudah sampai tas nya. worth it sih dg harga segini. murah tapi gak murahan. <span class="font-bold text-dark-green">Jahitan rapi</span> dan bahannya kokoh. Saya akan beli lagi warna lain!"</p>
+                                <div class="mt-4">
+                                    <img src="https://down-id.img.susercontent.com/file/id-11134103-7ra0p-md47ativhu9027.webp" alt="Review" class="testimonial-image w-20 h-20 object-cover rounded cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button class="carousel-prev absolute left-0 top-1/2 transform -translate-y-1/2 bg-dark-green text-white p-3 rounded-full shadow-md hover:bg-forest-green">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="carousel-next absolute right-0 top-1/2 transform -translate-y-1/2 bg-dark-green text-white p-3 rounded-full shadow-md hover:bg-forest-green">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <div class="flex justify-center mt-8 space-x-2">
+                <button class="carousel-dot w-3 h-3 rounded-full bg-gray-300"></button>
+                <button class="carousel-dot w-3 h-3 rounded-full bg-gray-300"></button>
+                <button class="carousel-dot w-3 h-3 rounded-full bg-gray-300"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold font-heading text-dark-green">Penawaran Spesial Hari Ini</h2>
+                <p class="mt-4 max-w-2xl mx-auto text-gray-700">Dapatkan Shoulder Crossbody Bag dengan harga terbaik</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto bg-gradient-to-r from-forest-green to-dark-green rounded-2xl p-1">
+                <div class="bg-white rounded-2xl p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row items-center justify-between">
+                        <div>
+                            <h3 class="text-2xl font-bold font-heading text-dark-green">Shoulder Crossbody Bag</h3>
+                            <div class="mt-4 flex items-center">
+                                <span class="text-3xl font-bold text-dark-green">Rp 185.000</span>
+                                <span class="ml-4 line-through text-gray-500">Rp 237.000</span>
+                                <span class="ml-4 bg-red-100 text-red-800 font-bold px-3 py-1 rounded-full">Hemat 22%</span>
+                            </div>
+                            
+                            <div class="mt-6">
+                                <div class="flex items-center mb-2">
+                                    <span class="font-bold mr-2">Stok Tersisa:</span>
+                                    <span class="text-red-600 font-bold">13 pcs</span>
+                                </div>
+                                <div class="w-full sm:w-80 h-3 bg-gray-200 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-yellow-500 to-red-500" style="width: 25%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-8">
+                                <h4 class="font-bold text-lg text-dark-green">Apa yang Anda Dapatkan:</h4>
+                                <ul class="mt-4 space-y-2">
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-2"></i>
+                                        <span>1x Shoulder Crossbody Bag Premium</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-2"></i>
+                                        <span>Kartu Garansi Resmi 1 Minggu</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-2"></i>
+                                        <span>Dust Bag Eksklusif</span>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-gold mt-1 mr-2"></i>
+                                        <span>Buku Panduan Perawatan</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8 md:mt-0">
+                            <img src="https://cdn.fastcdnshop.com/image/ba7b2d2c96de63585c0478f2cb220bc62a10295e.jpeg" alt="Shoulder Crossbody Bag" class="w-64 h-auto rounded-lg shadow-xl">
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 text-center">
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 inline-block">
+                            <div class="flex items-center">
+                                <i class="fas fa-gift text-2xl text-gold mr-3"></i>
+                                <div>
+                                    <p class="font-bold text-dark-green">BONUS SPESIAL!</p>
+                                    <p>Dapatkan Tas Make-up Eksklusif GRATIS untuk setiap pembelian minimal 3 pcs pembayaran bank transfer</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Section -->
+    <section id="order" class="py-16 bg-forest-green">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold font-heading text-white">Pesan Sekarang Juga!</h2>
+                    <p class="mt-4 max-w-2xl mx-auto text-cream">Isi formulir di bawah ini untuk memesan Shoulder Crossbody Bag dengan harga spesial</p>
+                </div>
+                
+                <div class="form-container rounded-2xl p-8">
+                    <!-- OrderOnline Embed Code - v8.0.4 -->
+                    <div class="ooef">
+                        <form class="orderonline-embed-form" data-username="vera" data-product-slug="shoulder-crossbody-bag" data-product-id="689734d1ca72024fc30b56a3" id="oo-embed-form-shoulder-crossbody-bag-85" data-origin="orderonline">
+                            <div class="ooef-loader"><style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style><div aria-live="polite" role="status"><div>Loading...</div></div></div>
+                        </form>
+                    </div>
+                    <script>
+                        if (typeof xLogError != 'function') {
+                            var xLogError = function (error) {
+                                var req = new XMLHttpRequest();
+                                var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                                req.open('POST', 'https://api.orderonline.id/log', true);
+                                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                                req.send(params);
+                            };
+                        }
+                        try {
+                            if (typeof xEmbedScript != 'function') {
+                                var xEmbedScript = function () {
+                                    !function(w, d, e, v, id, t, s) {
+                                        if (d.getElementById(id)) return;
+                                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                        s = d.getElementsByTagName(e)[0];
+                                        s.parentNode.insertBefore(t, s);
+                                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.4', 'oo-embed-js');
+                                };
+                            }
+                            if (typeof xEmbedInit != 'function') {
+                                var xEmbedInit = function (w, n) {
+                                    if (w.ooe) return;
+                                    n = w.ooe = function() {
+                                        n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                                    };
+                                    if (!w._ooe) w._ooe = n;
+                                    n.push = n;n.loaded = !0;n.version = '8.0.4';n.queue = [];
+                                };
+                            }
+                            xEmbedInit(window);
+                            ooe('setup', 'redirect', 'https://vera.orderonline.id');
+                            ooe('init', '5f1a7807a9bf807d6c63d963', '689734d1ca72024fc30b56a3', '689734d1ca72024fc30b56a4', 'oo-embed-form-shoulder-crossbody-bag-85', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":true});
+                            if (!window.jQuery) {
+                                !function(w, d, e, v, id, t, s) {
+                                    if (d.getElementById(id)) return;
+                                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                                    t.addEventListener('load', xEmbedScript);
+                                    s = d.getElementsByTagName(e)[0];
+                                    s.parentNode.insertBefore(t, s);
+                                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+                            } else {
+                                xEmbedScript();
+                            }
+                        } catch (e) {
+                            xLogError(e);
+                            throw e;
+                        }
+                    </script>
+                    <!-- End OrderOnline Embed Code -->
+                </div>
+                
+                
+
+    <!-- Sticky CTA -->
+    <div class="sticky-cta bg-gold text-dark-green font-bold py-4 px-8 rounded-full shadow-xl">
+        <span class="hidden sm:inline">PESAN SEKARANG - </span> DISKON 22% | STOK TERBATAS
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- Lightbox -->
+    <div class="lightbox">
+        <div class="lightbox-close">
+            <i class="fas fa-times"></i>
+        </div>
+        <div class="lightbox-content">
+            <img src="" alt="" class="lightbox-img">
+        </div>
+    </div>
+
+    <!-- Social Proof Popup Container -->
+    <div id="social-proof-container"></div>
+
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const answer = button.nextElementSibling;
+                const icon = button.querySelector('i');
+                
+                answer.classList.toggle('hidden');
+                icon.classList.toggle('fa-chevron-down');
+                icon.classList.toggle('fa-chevron-up');
+            });
+        });
+
+        // Lightbox Functionality
+        const lightbox = document.querySelector('.lightbox');
+        const lightboxImg = document.querySelector('.lightbox-img');
+        const lightboxClose = document.querySelector('.lightbox-close');
+        
+        // Gallery Images
+        document.querySelectorAll('.gallery-item').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Testimonial Images
+        document.querySelectorAll('.testimonial-image').forEach(img => {
+            img.addEventListener('click', () => {
+                lightboxImg.src = img.src;
+                lightbox.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Close Lightbox
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Testimonial Carousel
+        const carouselTrack = document.querySelector('.carousel-track');
+        const slides = document.querySelectorAll('.testimonial-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const prevBtn = document.querySelector('.carousel-prev');
+        const nextBtn = document.querySelector('.carousel-next');
+        
+        let currentIndex = 0;
+        const slideCount = slides.length;
+        
+        function updateCarousel() {
+            const slideWidth = slides[0].offsetWidth;
+            carouselTrack.style.transform = `translateX(-${currentIndex * slideWidth}px)`;
+            
+            // Update dots
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('bg-gold');
+                    dot.classList.remove('bg-gray-300');
+                } else {
+                    dot.classList.remove('bg-gold');
+                    dot.classList.add('bg-gray-300');
+                }
+            });
+        }
+        
+        // Next slide
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % slideCount;
+            updateCarousel();
+        });
+        
+        // Previous slide
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + slideCount) % slideCount;
+            updateCarousel();
+        });
+        
+        // Dot navigation
+        dots.forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentIndex = index;
+                updateCarousel();
+            });
+        });
+        
+        // Auto slide
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % slideCount;
+            updateCarousel();
+        }, 5000);
+        
+        // Initialize dots
+        dots[0].classList.add('bg-gold');
+        dots[0].classList.remove('bg-gray-300');
+
+        // Scroll to top button
+        const scrollTopBtn = document.querySelector('.scroll-top');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 500) {
+                scrollTopBtn.classList.add('active');
+            } else {
+                scrollTopBtn.classList.remove('active');
+            }
+        });
+        
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Sticky CTA click
+        document.querySelector('.sticky-cta').addEventListener('click', () => {
+            document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Social Proof Popup
+        const customerNames = ['Vina', 'Dina', 'Kartika', 'Lestari', 'Putri', 'Maya Sari', 'Rani', 'Permata', 'Lestari F'];
+        const customerCities = ['Jakarta', 'Surabaya', 'Bandung', 'Medan', 'Bekasi', 'Tangerang', 'Depok', 'Semarang'];
+        
+        function createSocialProofPopup() {
+            const name = customerNames[Math.floor(Math.random() * customerNames.length)];
+            const city = customerCities[Math.floor(Math.random() * customerCities.length)];
+            const minutesAgo = Math.floor(Math.random() * 15) + 1;
+            
+            const popup = document.createElement('div');
+            popup.className = 'social-proof-popup bg-white p-4 rounded-lg shadow-lg flex items-center border-l-4 border-gold';
+            popup.innerHTML = `
+                <img src="https://cdn.fastcdnshop.com/image/a4458c59c443f9de2bbf7d75c2a05521e9973d6a-600.jpeg" alt="${name}" class="w-10 h-10 rounded-full mr-3">
+                <div>
+                    <p class="font-bold text-sm">${name} dari ${city}</p>
+                    <p class="text-xs text-gray-600">baru saja memesan Shoulder Crossbody Bag</p>
+                    <p class="text-xs text-gray-500 mt-1">${minutesAgo} menit yang lalu</p>
+                </div>
+            `;
+            
+            document.getElementById('social-proof-container').appendChild(popup);
+            
+            // Remove popup after 5 seconds
+            setTimeout(() => {
+                popup.style.opacity = '0';
+                popup.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    popup.remove();
+                }, 500);
+            }, 5000);
+        }
+        
+        // Create initial popups
+        setTimeout(createSocialProofPopup, 3000);
+        
+        // Set interval for popups
+        setInterval(createSocialProofPopup, 8000);
+        
+    </script>
+</body>
+</html>
